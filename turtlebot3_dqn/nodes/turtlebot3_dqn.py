@@ -26,7 +26,7 @@ import random
 import time
 import sys
 
-from utils import log_utils
+# from utils import log_utils
 
 sys.path.append(os.path.dirname(os.path.abspath(os.path.dirname(__file__))))
 from collections import deque
@@ -110,47 +110,65 @@ class ReinforceAgent():
             self.q_value = np.zeros(self.action_size)
             return random.randrange(self.action_size)
         else:
-            q_value = self.model.predict(state.reshape(1, len(state)))
+            q_value = self.model(state.reshape(1, len(state)), training=False).numpy()
             self.q_value = q_value
             return np.argmax(q_value[0])
 
     def appendMemory(self, state, action, reward, next_state, done):
         self.memory.append((state, action, reward, next_state, done))
 
+
     def trainModel(self, target=False):
         mini_batch = random.sample(self.memory, self.batch_size)
-        X_batch = np.empty((0, self.state_size), dtype=np.float64)
-        Y_batch = np.empty((0, self.action_size), dtype=np.float64)
+
+        states_batch = np.asarray(
+            [sample[0] for sample in mini_batch]
+        )
+
+        next_states_batch = np.asarray(
+            [sample[3] for sample in mini_batch]
+        )
+
+        q_values = self.model(states_batch, training=False).numpy()
+
+        if target:
+            next_targets = self.target_model(next_states_batch, training=False).numpy()
+        else:
+            next_targets = self.model(next_states_batch, training=False).numpy()
+
+        X_batch = []
+        Y_batch = []
 
         for i in range(self.batch_size):
-            states = mini_batch[i][0]
-            actions = mini_batch[i][1]
-            rewards = mini_batch[i][2]
-            next_states = mini_batch[i][3]
-            dones = mini_batch[i][4]
+            states, actions, rewards, next_states, dones = mini_batch[i]
 
-            q_value = self.model.predict(states.reshape(1, len(states)))
+            q_value = q_values[i:i+1]
             self.q_value = q_value
 
-            if target:
-                next_target = self.target_model.predict(next_states.reshape(1, len(next_states)))
+            next_target = next_targets[i:i+1]
 
-            else:
-                next_target = self.model.predict(next_states.reshape(1, len(next_states)))
+            next_q_value = self.getQvalue(
+                rewards, next_target, dones
+            )
 
-            next_q_value = self.getQvalue(rewards, next_target, dones)
-
-            X_batch = np.append(X_batch, np.array([states.copy()]), axis=0)
             Y_sample = q_value.copy()
-
             Y_sample[0][actions] = next_q_value
-            Y_batch = np.append(Y_batch, np.array([Y_sample[0]]), axis=0)
+
+            X_batch.append(states.copy())
+            Y_batch.append(Y_sample[0])
 
             if dones:
-                X_batch = np.append(X_batch, np.array([next_states.copy()]), axis=0)
-                Y_batch = np.append(Y_batch, np.array([[rewards] * self.action_size]), axis=0)
+                X_batch.append(next_states.copy())
+                Y_batch.append([rewards] * self.action_size)
 
-        self.model.fit(X_batch, Y_batch, batch_size=self.batch_size, epochs=1, verbose=0)
+        X_batch = np.asarray(X_batch, dtype=np.float32)
+        Y_batch = np.asarray(Y_batch, dtype=np.float32)
+
+        indices = np.random.permutation(len(X_batch))
+
+        for start in range(0, len(indices), self.batch_size):
+            idx = indices[start:start + self.batch_size]
+            self.model.train_on_batch(X_batch[idx], Y_batch[idx])
 
 
 if __name__ == '__main__':
@@ -175,7 +193,7 @@ if __name__ == '__main__':
 
     run_id = int(time.time())
     log_title = "turtlebot3"
-    log, keys = log_utils.setup_logger(log_title, state_size, action_size, goal_dim=2)
+#     log, keys = log_utils.setup_logger(log_title, state_size, action_size, goal_dim=2)
     env = Env.Env(action_size)
     agent = ReinforceAgent(state_size, action_size, stage)
 
@@ -198,10 +216,10 @@ if __name__ == '__main__':
             next_state, reward, done = env.step(action)
 
             agent.appendMemory(state, action, reward, next_state, done)
-            log_utils.make_log_entry(log, log_title, run_id, episode_number,
-                                     episode_step, state, next_state, goal,
-                                     action, agent.q_value,
-                                     reward, done)
+#             log_utils.make_log_entry(log, log_title, run_id, episode_number,
+#                                      episode_step, state, next_state, goal,
+#                                      action, agent.q_value,
+#                                      reward, done)
 
             if len(agent.memory) >= agent.train_start:
                 if global_step <= agent.target_update:
@@ -247,7 +265,7 @@ if __name__ == '__main__':
             global_step += 1
             if global_step % agent.target_update == 0:
                 rospy.loginfo("UPDATE TARGET NETWORK")
-        log.save(save_to_db=True)
+#         log.save(save_to_db=True)
         if agent.epsilon > agent.epsilon_min:
             agent.epsilon *= agent.epsilon_decay
 
