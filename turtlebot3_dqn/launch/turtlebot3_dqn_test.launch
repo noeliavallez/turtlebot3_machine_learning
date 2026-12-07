@@ -1,0 +1,14 @@
+<launch>
+    <arg name="stage" default="1"/>
+    <arg name="episodes" default="100"/>
+
+    <node pkg="turtlebot3_dqn"
+          type="turtlebot3_dqn_test.py"
+          name="turtlebot3_dqn_test"
+          output="screen">
+
+        <param name="stage" value="$(arg stage)"/>
+        <param name="episodes" value="$(arg episodes)"/>
+
+    </node>
+</launch>
