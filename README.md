@@ -150,3 +150,41 @@ grep -nE 'self.batch_size|self.train_start|deque\(maxlen=' turtlebot3_dqn.py
 
 La configuración prevista del búfer es `self.memory = deque(maxlen=400000)`. Si la versión descargada difiere, actualizar este valor antes de entrenar. Una vez lleno, el búfer elimina automáticamente las experiencias más antiguas.
 
+
+## 7. Ejecutar el test
+
+Abrir tres terminales independientes. Iniciar primero la simulación y esperar a que aparezca el robot.
+
+### Terminal 1 – Simulación de Gazebo
+
+```bash
+source /opt/ros/noetic/setup.bash
+source ~/catkin_ws/devel/setup.bash
+export TURTLEBOT3_MODEL=burger
+
+roslaunch turtlebot3_dqn turtlebot3_environment.launch stage:=1
+```
+
+### Terminal 2 – Visualización de los resultados del test
+
+```bash
+source /opt/ros/noetic/setup.bash
+source ~/catkin_ws/devel/setup.bash
+
+roslaunch turtlebot3_dqn result_graph.launch
+```
+
+### Terminal 3 – Test del modelo DQN
+
+```bash
+source /opt/ros/noetic/setup.bash
+source ~/catkin_ws/devel/setup.bash
+
+export TF_CPP_MIN_LOG_LEVEL=2
+export TF_FORCE_GPU_ALLOW_GROWTH=true
+
+DQN_PATH=$(rospack find turtlebot3_dqn)
+export PYTHONPATH="$DQN_PATH:$DQN_PATH/src:$DQN_PATH/nodes:$DQN_PATH/nodes/utils:$PYTHONPATH"
+
+roslaunch turtlebot3_dqn turtlebot3_dqn_test.launch stage:=1 episodes:=100
+```
