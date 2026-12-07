@@ -16,8 +16,10 @@ Este proyecto se basa en el [repositorio original de ROBOTIS](https://github.com
 
 ```bash
 sudo apt-get update
-sudo apt install python3-pip -y
-sudo apt install python3-psycopg2 python3-pyqtgraph -y
+```
+
+```bash
+sudo apt install -y python3-pip python3-psycopg2 python3-pyqtgraph
 ```
 
 ```bash
