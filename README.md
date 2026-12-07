@@ -19,8 +19,7 @@ sudo apt-get update
 ```
 
 ```bash
-sudo apt install python3-pip -y
-sudo apt install python3-psycopg2 python3-pyqtgraph -y
+sudo apt install -y python3-pip python3-psycopg2 python3-pyqtgraph
 ```
 
 ```bash
