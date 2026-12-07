@@ -59,7 +59,7 @@ class ReinforceAgent():
         self.epsilon_min = 0.05
         self.batch_size = 64
         self.train_start = 64
-        self.memory = deque(maxlen=1000000)
+        self.memory = deque(maxlen=400000)
 
         self.model = self.buildModel()
         self.target_model = self.buildModel()
