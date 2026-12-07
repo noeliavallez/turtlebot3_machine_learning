@@ -38,6 +38,7 @@ catkin_package(
 ################################################################################
 catkin_install_python(PROGRAMS
   nodes/turtlebot3_dqn.py
+  nodes/turtlebot3_dqn_test.py
   nodes/turtlebot3_dqn_her.py
   nodes/result_graph.py
   nodes/action_graph.py
