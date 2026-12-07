@@ -10,7 +10,7 @@ Este proyecto se basa en el [repositorio original de ROBOTIS](https://github.com
 - Python 3.8.
 - Espacio de trabajo Catkin (`~/catkin_ws`).
 - Paquetes de descripción y simulación de TurtleBot3, incluido Gazebo y los modelos de objetivos de los escenarios.
-- (Opcioonal) Controlador NVIDIA y bibliotecas CUDA y cuDNN compatibles para el entrenamiento en GPU.
+- (Opcional) Controlador NVIDIA y bibliotecas CUDA y cuDNN compatibles para el entrenamiento en GPU.
 
 ## 1. Instalar TensorFlow, Keras y las dependencias de Python
 
