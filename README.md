@@ -32,6 +32,20 @@ pip install --user --upgrade \
   keras==2.10.0
 ```
 
+Alternativa:
+
+```bash
+wget -c https://files.pythonhosted.org/packages/18/8b/35d0eacfc3eb6ef2dec2f76a9011431401d6f95be5ef11b4d1c4c6ba8b27/tensorflow-2.10.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+
+python3.8 -m pip install --user --upgrade \
+  pyOpenSSL==24.2.1 \
+  numpy==1.23.5 \
+  pandas==2.0.3 \
+  protobuf==3.19.6 \
+  ./tensorflow-2.10.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl \
+  keras==2.10.0
+```
+
 ## 2. Verificar las dependencias
 
 ```bash
