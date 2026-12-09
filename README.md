@@ -71,6 +71,31 @@ touch ar_track_alvar/ar_track_alvar/CATKIN_IGNORE
 cd ~/catkin_ws
 catkin_make --force-cmake
 source devel/setup.bash
+
+source /opt/ros/noetic/setup.bash
+
+cd ~/catkin_ws
+rm -f src/ar_track_alvar/ar_track_alvar/CATKIN_IGNORE
+
+sudo apt install -y \
+  ros-noetic-cmake-modules \
+  ros-noetic-pcl-ros \
+  ros-noetic-pcl-conversions \
+  ros-noetic-cv-bridge \
+  ros-noetic-image-transport \
+  ros-noetic-resource-retriever \
+  ros-noetic-dynamic-reconfigure \
+  libtinyxml-dev \
+  libopencv-dev \
+  libeigen3-dev
+
+rm -f build/CMakeCache.txt
+catkin_make --force-cmake
+
+source devel/setup.bash
+
+rospack find ar_track_alvar
+rospack find ar_track_alvar_msgs
 ```
 
 ```bash
