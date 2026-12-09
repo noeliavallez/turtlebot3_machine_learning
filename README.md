@@ -70,7 +70,8 @@ git clone -b noetic-devel https://github.com/QualiaT/ar_track_alvar.git
 touch ar_track_alvar/ar_track_alvar/CATKIN_IGNORE
 cd ~/catkin_ws
 catkin_make --force-cmake
-source devel/setup.bash```
+source devel/setup.bash
+```
 
 ```bash
 source /opt/ros/noetic/setup.bash
