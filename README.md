@@ -22,6 +22,7 @@ sudo apt-get update
 sudo apt install -y python3-pip python3-psycopg2 python3-pyqtgraph
 ```
 
+
 ```bash
 pip install --user --upgrade \
   pyOpenSSL==24.2.1 \
@@ -60,6 +61,16 @@ OK
 ```
 
 ## 3. Descargar y compilar el repositorio
+
+
+```bash
+source /opt/ros/noetic/setup.bash
+cd ~/catkin_ws/src
+git clone -b noetic-devel https://github.com/QualiaT/ar_track_alvar.git
+touch ar_track_alvar/ar_track_alvar/CATKIN_IGNORE
+cd ~/catkin_ws
+catkin_make --force-cmake
+source devel/setup.bash```
 
 ```bash
 source /opt/ros/noetic/setup.bash
