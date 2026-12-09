@@ -62,81 +62,6 @@ OK
 
 ## 3. Descargar y compilar el repositorio
 
-
-```bash
-source /opt/ros/noetic/setup.bash
-cd ~/catkin_ws/src
-git clone -b noetic-devel https://github.com/QualiaT/ar_track_alvar.git
-touch ar_track_alvar/ar_track_alvar/CATKIN_IGNORE
-cd ~/catkin_ws
-catkin_make --force-cmake
-source devel/setup.bash
-
-source /opt/ros/noetic/setup.bash
-
-cd ~/catkin_ws
-rm -f src/ar_track_alvar/ar_track_alvar/CATKIN_IGNORE
-
-sudo apt install -y \
-  ros-noetic-cmake-modules \
-  ros-noetic-pcl-ros \
-  ros-noetic-pcl-conversions \
-  ros-noetic-cv-bridge \
-  ros-noetic-image-transport \
-  ros-noetic-resource-retriever \
-  ros-noetic-dynamic-reconfigure \
-  libtinyxml-dev \
-  libopencv-dev \
-  libeigen3-dev
-
-rm -f build/CMakeCache.txt
-catkin_make --force-cmake
-
-source devel/setup.bash
-
-rospack find ar_track_alvar
-rospack find ar_track_alvar_msgs
-```
-
-
-```bash
-source /opt/ros/noetic/setup.bash
-
-cd ~/catkin_ws
-
-rosdep update --include-eol-distros
-
-rosdep install --from-paths src --ignore-src --rosdistro noetic -r -y
-
-catkin_make --force-cmake
-
-source devel/setup.bash
-```
-
-```bash
-
-source /opt/ros/noetic/setup.bash
-
-cd ~/catkin_ws
-
-touch src/turtlebot3_applications/turtlebot3_panorama/CATKIN_IGNORE
-
-catkin_make --force-cmake
-
-source devel/setup.bash
-
-cd ~/catkin_ws/src
-
-git clone -b noetic https://github.com/ROBOTIS-GIT/turtlebot3_applications_msgs.git
-
-cd ~/catkin_ws
-
-catkin_make --force-cmake
-
-source devel/setup.bash
-
-```
-
 ```bash
 source /opt/ros/noetic/setup.bash
 mkdir -p ~/catkin_ws/src
@@ -149,10 +74,57 @@ catkin_make
 source ~/catkin_ws/devel/setup.bash
 ```
 
+Si el paso anterior falla al compilar, ejecutar antes:
+
+```bash
+source /opt/ros/noetic/setup.bash
+
+sudo apt install -y \
+  ros-noetic-tf \
+  ros-noetic-gazebo-msgs \
+  ros-noetic-gazebo-ros-pkgs \
+  ros-noetic-gazebo-ros-control \
+  ros-noetic-turtlebot3 \
+  ros-noetic-turtlebot3-msgs \
+  ros-noetic-cmake-modules \
+  ros-noetic-pcl-ros \
+  ros-noetic-pcl-conversions \
+  ros-noetic-cv-bridge \
+  ros-noetic-image-transport \
+  ros-noetic-resource-retriever \
+  ros-noetic-dynamic-reconfigure \
+  libtinyxml-dev \
+  libopencv-dev \
+  libeigen3-dev \
+  gazebo11 \
+  libgazebo11-dev
+
+# Si turtlebot3_simulations no está en src
+#sudo apt install -y ros-noetic-turtlebot3-simulations
+
+cd ~/catkin_ws/src
+git clone -b noetic-devel https://github.com/QualiaT/ar_track_alvar.git
+git clone -b noetic https://github.com/ROBOTIS-GIT/turtlebot3_applications_msgs.git
+
+cd ~/catkin_ws
+
+touch src/turtlebot3_applications/turtlebot3_panorama/CATKIN_IGNORE
+
+rosdep update --include-eol-distros
+rosdep install --from-paths src --ignore-src --rosdistro noetic -r -y
+
+catkin_make --force-cmake
+source ~/catkin_ws/devel/setup.bash
+
+# Si turtlebot3_simulations no está en src
+#ln -s /opt/ros/noetic/share/turtlebot3_gazebo ~/catkin_ws/src/turtlebot3_simulations/turtlebot3_gazebo
+```
+
 Comprobar que ROS encuentra el paquete DQN:
 
 ```bash
 rospack find turtlebot3_dqn
+rospack find turtlebot3_gazebo
 ```
 
 ## 4. Configurar el número de muestras del LiDAR
