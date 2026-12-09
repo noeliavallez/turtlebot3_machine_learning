@@ -98,6 +98,22 @@ rospack find ar_track_alvar
 rospack find ar_track_alvar_msgs
 ```
 
+
+```bash
+source /opt/ros/noetic/setup.bash
+
+cd ~/catkin_ws
+
+rosdep update --include-eol-distros
+
+rosdep install --from-paths src --ignore-src --rosdistro noetic -r -y
+
+catkin_make --force-cmake
+
+source devel/setup.bash
+```
+
+
 ```bash
 source /opt/ros/noetic/setup.bash
 mkdir -p ~/catkin_ws/src
