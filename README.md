@@ -113,6 +113,19 @@ catkin_make --force-cmake
 source devel/setup.bash
 ```
 
+```bash
+
+cd ~/catkin_ws/src
+
+git clone -b noetic https://github.com/ROBOTIS-GIT/turtlebot3_applications_msgs.git
+
+cd ~/catkin_ws
+
+catkin_make --force-cmake
+
+source devel/setup.bash
+
+```
 
 ```bash
 source /opt/ros/noetic/setup.bash
