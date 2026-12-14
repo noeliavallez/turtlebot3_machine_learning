@@ -1,0 +1,20 @@
+<launch>
+    <arg name="stage" default="1"/>
+    <arg name="goal_x"/>
+    <arg name="goal_y"/>
+    <arg name="model" default="$(find turtlebot3_dqn)/save_model/stage_$(arg stage)_latest.h5"/>
+    <arg name="drive" default="false"/>
+    <arg name="stop_distance" default="0.25"/>
+
+    <node pkg="turtlebot3_dqn"
+          type="turtlebot3_dqn_test_real.py"
+          name="turtlebot3_dqn_test_real"
+          output="screen">
+        <param name="stage" type="int" value="$(arg stage)"/>
+        <param name="goal_x" type="double" value="$(arg goal_x)"/>
+        <param name="goal_y" type="double" value="$(arg goal_y)"/>
+        <param name="model" type="str" value="$(arg model)"/>
+        <param name="drive" type="bool" value="$(arg drive)"/>
+        <param name="stop_distance" type="double" value="$(arg stop_distance)"/>
+    </node>
+</launch>

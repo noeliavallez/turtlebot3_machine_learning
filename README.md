@@ -250,3 +250,85 @@ export PYTHONPATH="$DQN_PATH:$DQN_PATH/src:$DQN_PATH/nodes:$DQN_PATH/nodes/utils
 
 roslaunch turtlebot3_dqn turtlebot3_dqn_test.launch stage:=1 episodes:=100
 ```
+
+## Prueba DQN en el TurtleBot3 físico (ROS Noetic)
+
+Usa el DQN de 28 entradas y 5 acciones, sin HER.
+
+El PC y la Raspberry Pi deben compartir la red ROS, con ROS_MASTER_URI apuntando
+al PC y direcciones accesibles desde ambos equipos. No arranques Gazebo.
+
+### Preparar el escenario 1
+
+Deja libre un cuadrado de 3,70 × 3,70 m entre las caras interiores de las
+paredes. Coloca el robot en el centro, a 1,85 m de cada pared. Marca con
+cinta el primer objetivo a 60 cm hacia delante. Las coordenadas del ejemplo
+suponen que el robot parte de (0, 0) en el marco odom y mira hacia +X.
+El objetivo es fijo y la prueba termina al alcanzarlo.
+
+### Terminal 1 en el PC
+
+```bash
+source /opt/ros/noetic/setup.bash
+roscore
+```
+
+### Terminal 2 en la Raspberry Pi por SSH
+
+```bash
+source /opt/ros/noetic/setup.bash
+export TURTLEBOT3_MODEL=burger
+roslaunch turtlebot3_bringup turtlebot3_robot.launch
+```
+
+### Terminal 3 en el PC
+
+Compila con esta rama disponible en el espacio de trabajo de Catkin.
+Comprueba la posición y orientación iniciales en la odometría.
+Pulsa `Ctrl+C` para terminar la medición de frecuencia de `scan`.
+
+```bash
+source /opt/ros/noetic/setup.bash
+cd ~/catkin_ws
+catkin_make
+source devel/setup.bash
+rostopic echo -n 1 /odom
+rostopic hz /scan
+```
+
+### Terminal 4 en el PC
+
+Activa el entorno de Python del entrenamiento. Si tienes varias copias del
+repositorio, ejecuta este bloque desde la raíz de esta rama para que ROS
+encuentre su archivo de lanzamiento primero.
+
+```bash
+source /opt/ros/noetic/setup.bash
+source ~/catkin_ws/devel/setup.bash
+export ROS_PACKAGE_PATH="$PWD:$ROS_PACKAGE_PATH"
+rospack find turtlebot3_dqn
+roslaunch turtlebot3_dqn turtlebot3_dqn_test_real.launch stage:=1 goal_x:=0.6 goal_y:=0.0 drive:=false
+```
+
+Por defecto el nodo solo muestra predicciones. Los argumentos `goal_x` y
+`goal_y` son obligatorios y se expresan en metros en el marco `odom`.
+El nodo busca `save_model/stage_1_latest.h5` dentro del paquete seleccionado
+para la etapa 1. Si el modelo está en otra copia del proyecto, añade
+`model:=/ruta/absoluta/modelo.h5` a ambos comandos de prueba.
+
+Comprueba que `scan` cubre 360° con el cero hacia delante, que `odom` es
+correcto y que los relojes están sincronizados. El nodo toma 24 direcciones
+equiespaciadas. Para habilitar `cmd_vel`, añade `drive:=true` en una zona
+despejada con parada manual disponible y sin otros controladores activos.
+El avance es de 0,15 m/s. La prueba dura hasta 600 ciclos y termina al llegar
+a menos de 0,20 m del objetivo o detectar una lectura positiva inferior a
+`stop_distance:=0.25` metros. Si faltan mensajes recientes, ordena parar
+y puede reanudar la marcha al recuperarlos. Verifica que la base se detiene
+si deja de recibir comandos. El umbral del láser no garantiza evitar colisiones.
+
+Tras verificar las predicciones, detén la prueba con `Ctrl+C`. Para habilitar
+el movimiento, ejecuta en la misma terminal el siguiente comando.
+
+```bash
+roslaunch turtlebot3_dqn turtlebot3_dqn_test_real.launch stage:=1 goal_x:=0.6 goal_y:=0.0 drive:=true
+```
