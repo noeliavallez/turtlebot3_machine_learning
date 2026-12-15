@@ -123,6 +123,7 @@ source ~/catkin_ws/devel/setup.bash
 Comprobar que ROS encuentra el paquete DQN:
 
 ```bash
+source ~/catkin_ws/devel/setup.bash
 rospack find turtlebot3_dqn
 rospack find turtlebot3_gazebo
 ```
