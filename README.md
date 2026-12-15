@@ -79,6 +79,10 @@ Si el paso anterior falla al compilar, ejecutar antes:
 ```bash
 source /opt/ros/noetic/setup.bash
 
+sudo apt install -y curl
+
+curl -fsSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.asc | sudo apt-key add -
+
 sudo apt install -y \
   ros-noetic-tf \
   ros-noetic-gazebo-msgs \
@@ -86,6 +90,7 @@ sudo apt install -y \
   ros-noetic-gazebo-ros-control \
   ros-noetic-turtlebot3 \
   ros-noetic-turtlebot3-msgs \
+  ros-noetic-turtlebot3-gazebo \
   ros-noetic-cmake-modules \
   ros-noetic-pcl-ros \
   ros-noetic-pcl-conversions \
