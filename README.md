@@ -103,7 +103,9 @@ sudo apt install -y \
   libeigen3-dev \
   gazebo11 \
   libgazebo11-dev
+```
 
+```bash
 # Si turtlebot3_simulations no está en src
 #sudo apt install -y ros-noetic-turtlebot3-simulations
 
